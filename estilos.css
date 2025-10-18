@@ -1,0 +1,385 @@
+/* ===========================================
+   Variables CSS para colores y tamaños
+   =========================================== */
+:root {
+  --primary-color: #d62828;
+  --secondary-color: #a91b1b;
+  --background-color: #f4f7fb;
+  --text-color: #222;
+  --font-family: 'Arial', sans-serif;
+  --font-size-base: 16px;
+  --font-size-heading: 24px;
+  --font-size-subheading: 18px;
+  --font-size-small: 14px;
+}
+
+/* ===========================================
+   Estilos globales (CSS)
+   =========================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--background-color);
+  color: var(--text-color);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+/* Enlace "Saltar al contenido" */
+a[href="#contenido"] {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--primary-color);
+  color: white;
+  padding: 10px;
+  text-decoration: none;
+  border-radius: 5px;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+a[href="#contenido"]:focus {
+  opacity: 1;
+  outline: 2px solid var(--secondary-color);
+}
+
+/* ===========================================
+   Barra de Navegación
+   =========================================== */
+#main-nav {
+  background: var(--primary-color);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+#main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+#main-nav a:hover,
+#main-nav a.active {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+/* ===========================================
+   Header
+   =========================================== */
+header {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: fadeInBounce 2s ease-in-out;
+}
+
+.logo-r {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.logo-text-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo-main {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary-color);
+  line-height: 1;
+}
+
+.logo-subtitle {
+  font-size: 10px;
+  color: var(--text-color);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.header-text h1 {
+  font-size: var(--font-size-heading);
+  margin: 0;
+}
+
+.header-text p {
+  font-size: var(--font-size-small);
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* ===========================================
+   Diseño de tarjetas (services, contacto)
+   =========================================== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.grid-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Imagen en las tarjetas */
+figure img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 3px solid var(--primary-color);
+}
+
+figcaption {
+  text-align: center;
+  font-style: italic;
+  margin-top: 10px;
+  color: #666;
+}
+
+/* ===========================================
+   Botones y enlaces
+   =========================================== */
+button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  width: 100%;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: var(--secondary-color);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.contact-links a {
+  display: inline-block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: var(--secondary-color);
+  font-weight: bold;
+  transition: color 0.3s ease;
+  border: 1px solid var(--secondary-color);
+  border-radius: 5px;
+}
+
+.contact-links a:hover {
+  color: white;
+  background: var(--secondary-color);
+}
+
+/* ===========================================
+   Formularios
+   =========================================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ===========================================
+   Elementos dinámicos
+   =========================================== */
+.servicio-item {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.servicio-item:hover {
+  transform: translateY(-5px);
+}
+
+.servicio-id {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--primary-color);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8em;
+}
+
+.contador-clientes {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* ===========================================
+   Animación (Logo)
+   =========================================== */
+@keyframes fadeInBounce {
+  0% { opacity: 0; transform: translateY(-30px); }
+  60% { opacity: 1; transform: translateY(10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===========================================
+   Estilo del pie de página
+   =========================================== */
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  padding: 20px;
+  background: white;
+  margin-top: 30px;
+}
+
+/* ===========================================
+   Diseño responsivo
+   =========================================== */
+@media (max-width: 768px) {
+  .grid-services {
+    grid-template-columns: 1fr;
+  }
+  
+  #main-nav ul {
+    gap: 10px;
+  }
+  
+  #main-nav a {
+    padding: 8px 15px;
+    font-size: 0.9em;
+  }
+  
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .logo-text {
+    padding: 10px;
+  }
+  
+  .logo-r {
+    font-size: 36px;
+  }
+  
+  .logo-main {
+    font-size: 18px;
+  }
+  
+  .logo-subtitle {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  #main-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .contact-links {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .contact-links a {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .logo-text {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .logo-text-content {
+    align-items: center;
+  }
+}
